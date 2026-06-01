@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uchrashuvga Taklif ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-hearts" id="hearts-container"></div>
+
+    <main class="container">
+        <!-- 1-Bosqich: Taklif -->
+        <section id="step-1" class="step active">
+            <div class="gif-container">
+                <img src="https://media1.tenor.com/m/I952i07TducAAAAC/deixa-pfv.gif" alt="Cute Cat GIF">
+            </div>
+            <h1>Men bilan uchrashuvga borasanmi? 🥺</h1>
+            <div class="button-group">
+                <button id="yes-btn" class="btn primary">YES</button>
+                <button id="no-btn" class="btn secondary">NO</button>
+            </div>
+        </section>
+
+        <!-- 2-Bosqich: Spongebob Reaksiyasi -->
+        <section id="step-2" class="step">
+            <div class="gif-container">
+                <img src="https://media1.tenor.com/m/flr1_PeOf-0AAAAd/spongebob-spongebob-season-1.gif" alt="Spongebob Surprised">
+            </div>
+            <h1>Rostdan ham HA dedingmi?! Men rad javobiga tayyorlanayotgandim... 😭</h1>
+            <button id="next-to-date" class="btn primary">Xo'sh, ketdik! ➡️</button>
+        </section>
+
+        <!-- 3-Bosqich: Sana va vaqt -->
+        <section id="step-3" class="step">
+            <h1>Ssenariy: Qachon bo'shsan?</h1>
+            <div class="input-group">
+                <label for="date-picker">Kunni tanla: 📅</label>
+                <input type="date" id="date-picker">
+            </div>
+            <div class="input-group">
+                <label for="time-picker">Vaqtni tanla: ⏰</label>
+                <select id="time-picker">
+                    <option value="18:00">18:00 - Eng to'g'ri vaqt 😉</option>
+                    <option value="19:00">19:00 - Kechki ovqat payti</option>
+                    <option value="20:00">20:00 - Kechki sayr</option>
+                    <option value="17:00">17:00 - Quyosh botishi</option>
+                </select>
+            </div>
+            <button id="next-to-food" class="btn primary">Sanani belgilash! 📅</button>
+        </section>
+
+        <!-- 4-Bosqich: Taom tanlash -->
+        <section id="step-4" class="step">
+            <h1>Nima yeymiz?</h1>
+            <div class="food-grid">
+                <div class="food-card" data-food="Pizza">
+                    <span class="emoji">🍕</span>
+                    <p>Pizza</p>
+                </div>
+                <div class="food-card" data-food="Sushi">
+                    <span class="emoji">🍣</span>
+                    <p>Sushi</p>
+                </div>
+                <div class="food-card" data-food="Burger">
+                    <span class="emoji">🍔</span>
+                    <p>Burger</p>
+                </div>
+                <div class="food-card" data-food="Pasta">
+                    <span class="emoji">🍝</span>
+                    <p>Pasta</p>
+                </div>
+                <div class="food-card" data-food="Tacos">
+                    <span class="emoji">🌮</span>
+                    <p>Tacos</p>
+                </div>
+                <div class="food-card" data-food="Ramen">
+                    <span class="emoji">🍜</span>
+                    <p>Ramen</p>
+                </div>
+                <div class="food-card" id="other-food-card" data-food="Other">
+                    <span class="emoji">❓</span>
+                    <p>Boshqa...</p>
+                </div>
+            </div>
+            <div id="other-food-input-container" style="display: none; width: 100%; margin-top: 10px;">
+                <input type="text" id="other-food-name" placeholder="Nima yeyishni xohlaysiz?">
+            </div>
+            <button id="next-to-pickup" class="btn primary" disabled>Tayyor! 🚀</button>
+        </section>
+
+        <!-- 5-Bosqich: Olib ketish joyi -->
+        <section id="step-5" class="step">
+            <h1>Seni qayerdan olib ketay? 🚗</h1>
+            <div class="pickup-options">
+                <div class="pickup-card" data-location="🏢 Ishxonang oldidan 😉">
+                    <span class="icon">🏢</span>
+                    <p>Ishxonang oldidan 😉</p>
+                </div>
+                <div class="pickup-card" data-location="📍 Neytral joy (Lokatsiya tashlaysan)">
+                    <span class="icon">📍</span>
+                    <p>Neytral biron joydan (Lokatsiyani o'zing tashlaysan)</p>
+                </div>
+                <div class="pickup-card" data-location="🏠 Uyingdan 🏠">
+                    <span class="icon">🏠</span>
+                    <p>Uyingdan (Eng qulay varianti 🏠)</p>
+                </div>
+                <div class="pickup-card" data-location="✨ O'zing aytgan joydan">
+                    <span class="icon">✨</span>
+                    <p>O'zing aytgan joydan ✨</p>
+                </div>
+            </div>
+            <button id="next-to-final" class="btn primary" disabled>Bo'ldi, ketdik! 🚀</button>
+        </section>
+
+        <!-- 6-Bosqich: Yakuniy -->
+        <section id="step-6" class="step">
+            <div class="gif-container">
+                <img src="https://media1.tenor.com/m/ZBKOEgi5JfoAAAAC/cat-wave.gif" alt="Shrek Dance">
+            </div>
+            <h1 id="final-message">Yo'q demaganingdan xursandman. Soat 6 da tayyor bo'l, seni olib ketgani boraman! 🚗</h1>
+            <p class="ps">P.S. Bu saytni sen uchun Trae da tayyorladim</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

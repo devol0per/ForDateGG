@@ -1,0 +1,262 @@
+:root {
+    --pink-primary: #ff85a2;
+    --pink-light: #ffb3c6;
+    --pink-bg: #fff0f3;
+    --white: #ffffff;
+    --text-color: #4a4a4a;
+    --shadow: 0 8px 30px rgba(255, 133, 162, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background-color: var(--pink-bg);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Background Hearts */
+.background-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    color: var(--pink-primary);
+    opacity: 0.6;
+    animation: float 10s linear infinite;
+    font-size: 20px;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Container & Steps */
+.container {
+    width: 90%;
+    max-width: 500px;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.step {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.step.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Elements */
+.gif-container img {
+    width: 200px;
+    height: auto;
+    border-radius: 20px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    justify-content: center;
+    position: relative;
+    min-height: 60px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn.primary {
+    background-color: var(--pink-primary);
+    color: white;
+}
+
+.btn.primary:hover {
+    background-color: #ff4d7d;
+    transform: scale(1.05);
+}
+
+.btn.secondary {
+    background-color: var(--pink-light);
+    color: white;
+}
+
+#no-btn {
+    position: relative;
+    z-index: 10;
+}
+
+/* Inputs */
+.input-group {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+input[type="date"], select, input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--pink-light);
+    border-radius: 15px;
+    font-size: 1rem;
+    outline: none;
+    color: var(--text-color);
+}
+
+input[type="date"]:focus, select:focus, input[type="text"]:focus {
+    border-color: var(--pink-primary);
+}
+
+/* Food Grid */
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.food-card {
+    background: var(--pink-bg);
+    padding: 15px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+}
+
+.food-card.selected {
+    border-color: var(--pink-primary);
+    background: var(--pink-light);
+    color: white;
+}
+
+.food-card .emoji {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.food-card p {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Pickup Options */
+.pickup-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.pickup-card {
+    background: var(--pink-bg);
+    padding: 15px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+}
+
+.pickup-card:hover {
+    transform: translateX(5px);
+    background: #ffe5ec;
+}
+
+.pickup-card.selected {
+    border-color: var(--pink-primary);
+    background: var(--pink-light);
+    color: white;
+}
+
+.pickup-card .icon {
+    font-size: 1.5rem;
+}
+
+.pickup-card p {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* PS Text */
+.ps {
+    font-size: 0.7rem;
+    color: #999;
+    margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    .container {
+        padding: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
